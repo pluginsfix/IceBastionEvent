@@ -56,14 +56,14 @@ public final class BastionManager {
         }
         long interval = plugin.getConfig().getLong("auto-event.interval-seconds", 7200L) * 20L;
         autoStartTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            if (!active && !Bukkit.getOnlinePlayers().isEmpty()) {
+            if (!active && !Bukkit.getOnlinePlayers().isEmpty() && !EventCoordinator.isAnyOtherEventActive(plugin)) {
                 startEvent();
             }
         }, interval, interval);
     }
 
     public boolean startEvent() {
-        if (active || starting) {
+        if (active || starting || EventCoordinator.isAnyOtherEventActive(plugin)) {
             return false;
         }
         World world = resolveWorld();

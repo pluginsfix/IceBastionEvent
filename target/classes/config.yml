@@ -6,7 +6,7 @@ blocked-worlds:
 
 auto-event:
   enabled: true
-  interval-seconds: 7200
+  interval-seconds: 5400
 
 coords:
   min: -2000
