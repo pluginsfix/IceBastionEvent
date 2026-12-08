@@ -3,8 +3,10 @@ package pluginsfix.icebastionevent.event;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -31,6 +33,7 @@ public final class BastionManager {
     private Location center;
     private Location chestLocation;
     private boolean active;
+    private boolean starting;
     private boolean opening;
     private boolean opened;
     private int openTimer;
@@ -60,7 +63,7 @@ public final class BastionManager {
     }
 
     public boolean startEvent() {
-        if (active) {
+        if (active || starting) {
             return false;
         }
         World world = resolveWorld();
@@ -68,20 +71,70 @@ public final class BastionManager {
             broadcast("messages.spawn-failed", null);
             return false;
         }
-
+        starting = true;
         int min = plugin.getConfig().getInt("coords.min", -2000);
         int max = plugin.getConfig().getInt("coords.max", 2000);
         int regionRadius = plugin.getConfig().getInt("region.size", 50);
-        Location candidate = findValidLocation(world, min, max, regionRadius);
-        if (candidate == null) {
-            broadcast("messages.spawn-failed", null);
-            return false;
-        }
+        findValidLocationAsync(world, min, max, regionRadius, 30);
+        return true;
+    }
 
-        candidate.getChunk().load();
+    private void findValidLocationAsync(World world, int min, int max, int regionRadius, int attemptsLeft) {
+        if (!starting || attemptsLeft <= 0) {
+            starting = false;
+            broadcast("messages.spawn-failed", null);
+            return;
+        }
+        Random random = ThreadLocalRandom.current();
+        int x = min + random.nextInt(Math.max(1, max - min + 1));
+        int z = min + random.nextInt(Math.max(1, max - min + 1));
+        world.getChunkAtAsync(x >> 4, z >> 4, true).thenAccept(chunk ->
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!starting) {
+                        return;
+                    }
+                    int y = world.getHighestBlockYAt(x, z);
+                    if (y <= world.getMinHeight() + 5 || y >= world.getMaxHeight() - 30) {
+                        findValidLocationAsync(world, min, max, regionRadius, attemptsLeft - 1);
+                        return;
+                    }
+                    Block ground = world.getBlockAt(x, y, z);
+                    if (!ground.getType().isSolid() || ground.isLiquid()) {
+                        findValidLocationAsync(world, min, max, regionRadius, attemptsLeft - 1);
+                        return;
+                    }
+                    Location candidate = ground.getLocation().add(0.5, 1.0, 0.5);
+                    if (SchematicManager.hasOverlappingRegion(candidate, regionRadius)) {
+                        findValidLocationAsync(world, min, max, regionRadius, attemptsLeft - 1);
+                        return;
+                    }
+                    preloadSurroundingAndStart(candidate);
+                }));
+    }
+
+    private void preloadSurroundingAndStart(Location candidate) {
+        World world = candidate.getWorld();
+        int cx = candidate.getBlockX() >> 4;
+        int cz = candidate.getBlockZ() >> 4;
+        List<CompletableFuture<Chunk>> futures = new ArrayList<>(9);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                futures.add(world.getChunkAtAsync(cx + dx, cz + dz, true));
+            }
+        }
+        CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).thenRun(() ->
+                Bukkit.getScheduler().runTask(plugin, () -> finishStart(candidate)));
+    }
+
+    private void finishStart(Location candidate) {
+        if (!starting || active) {
+            starting = false;
+            return;
+        }
+        starting = false;
         if (!SchematicManager.paste(candidate)) {
             broadcast("messages.spawn-failed", null);
-            return false;
+            return;
         }
 
         this.active = true;
@@ -108,7 +161,6 @@ public final class BastionManager {
                 }
             }, waitTicks));
         }
-        return true;
     }
 
     private World resolveWorld() {
@@ -121,27 +173,6 @@ public final class BastionManager {
         for (World candidate : Bukkit.getWorlds()) {
             if (candidate.getEnvironment() == World.Environment.NORMAL && !blocked.contains(candidate.getName())) {
                 return candidate;
-            }
-        }
-        return null;
-    }
-
-    private Location findValidLocation(World world, int min, int max, int regionRadius) {
-        Random random = ThreadLocalRandom.current();
-        for (int i = 0; i < 200; i++) {
-            int x = min + random.nextInt(Math.max(1, max - min + 1));
-            int z = min + random.nextInt(Math.max(1, max - min + 1));
-            int y = world.getHighestBlockYAt(x, z);
-            if (y <= world.getMinHeight() + 5 || y >= world.getMaxHeight() - 30) {
-                continue;
-            }
-            Block ground = world.getBlockAt(x, y, z);
-            if (!ground.getType().isSolid() || ground.isLiquid()) {
-                continue;
-            }
-            Location loc = ground.getLocation().add(0.5, 1.0, 0.5);
-            if (!SchematicManager.hasOverlappingRegion(loc, regionRadius)) {
-                return loc;
             }
         }
         return null;

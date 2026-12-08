@@ -75,6 +75,7 @@ public final class SchematicManager {
             String uniqueId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
             currentRegionId = REGION_PREFIX + uniqueId;
             eventSession = WorldEdit.getInstance().newEditSession(weWorld);
+            eventSession.setSideEffectApplier(com.sk89q.worldedit.util.SideEffectSet.none());
             BlockVector3 center = BukkitAdapter.asBlockVector(loc);
             Operation operation = new ClipboardHolder(clipboard)
                     .createPaste(eventSession)
