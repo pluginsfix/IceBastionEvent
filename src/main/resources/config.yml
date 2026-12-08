@@ -1,0 +1,116 @@
+world: world
+blocked-worlds:
+  - spawn
+  - world_nether
+  - world_the_end
+
+auto-event:
+  enabled: true
+  interval-seconds: 7200
+
+coords:
+  min: -2000
+  max: 2000
+
+schematic:
+  name: bastion.schem
+  paste-air: false
+
+chest:
+  open-delay: 120
+  wait-open-seconds: 180
+  finish-seconds: 120
+  auto-stop-if-not-opened: true
+  explosion:
+    radius: 15.0
+    damage: 10.0
+
+loot:
+  drop-delay-ticks: 15
+  gui-title: '&#00BDFF&l㒛 &fЛут &#00BDFFЛедяного Бастиона'
+
+sounds:
+  start: ITEM_TOTEM_USE
+  open: BLOCK_CHEST_OPEN
+  wave: ENTITY_ELDER_GUARDIAN_CURSE
+  fifty: ENTITY_WARDEN_SONIC_BOOM
+  damage: ENTITY_IRON_GOLEM_HURT
+  stop: BLOCK_GLASS_BREAK
+  chest-wait:
+    sound: ENTITY_VILLAGER_NO
+    volume: 1.0
+    pitch: 1.0
+
+region:
+  enabled: true
+  size: 50
+
+bossbar:
+  enabled: true
+  title-closed: '&#00BDFF&l㒛 &fЛЕДЯНОЙ БАСТИОН &8| &fСтадия: &#FF4757закрыт'
+  title-opening: '&#00BDFF&l㒛 &fЛЕДЯНОЙ БАСТИОН &8| &fОткрытие через &#00BDFF%time% &fсек'
+  title-opened: '&#00BDFF&l㒛 &fЛЕДЯНОЙ БАСТИОН &8| &fИсчезнет через &#FF4757%time% &fсек'
+  color: BLUE
+  style: SOLID
+
+hologram:
+  closed-idle:
+    - '&#00BDFF&l㒛 &fЛЕДЯНОЙ &#00BDFF&lБАСТИОН'
+    - '&7Статус: &#FF4757Хранилище закрыто'
+    - '&7Нажмите &#00BDFFПКМ&7, чтобы начать взлом'
+  opening:
+    - '&#00BDFF&l㒛 &fЛЕДЯНОЙ &#00BDFF&lБАСТИОН'
+    - '&7Открытие через &#00BDFF%time% сек'
+  opened:
+    - '&#00BDFF&l㒛 &fЛЕДЯНОЙ &#00BDFF&lБАСТИОН'
+    - '&#55FF55✔ Хранилище открыто!'
+
+protect:
+  block-place-radius: 50
+
+block-protect:
+  radius: 50
+  message:
+    - '&#00BDFF&lICEWORLD &8» &cВ зоне Ледяного Бастиона нельзя строить и ломать!'
+
+messages:
+  no-permission: '&#00BDFF&lICEWORLD &8» &cУ вас нет прав на это действие.'
+  reloaded: '&#00BDFF&lICEWORLD &8» &aКонфигурация &#00BDFFIceBastionEvent &aперезагружена.'
+  only-player: '&#00BDFF&lICEWORLD &8» &cЭту команду может использовать только игрок.'
+  usage: '&#00BDFF&lICEWORLD &8» &fИспользование: &#00BDFF/icebastion <start|stop|lootgui|reload>'
+  already-running: '&#00BDFF&lICEWORLD &8» &cИвент уже запущен!'
+  not-running: '&#00BDFF&lICEWORLD &8» &cИвент сейчас не запущен!'
+  spawn-failed: '&#00BDFF&lICEWORLD &8» &cНе удалось найти свободное место для бастиона.'
+  chest-opened: '&#00BDFF&lICEWORLD &8» &fИгрок &#00BDFF%player% &fначал взлом &#00BDFFЛедяного Бастиона&f!'
+  fluid-place-deny: '&#00BDFF&lICEWORLD &8» &cВ зоне Ледяного Бастиона нельзя разливать жидкости!'
+  block-place-deny: '&#00BDFF&lICEWORLD &8» &cВ зоне Ледяного Бастиона нельзя ставить блоки!'
+  chest-wait: '&#00BDFF&lICEWORLD &8» &fХранилище скоро &#00BDFFоткроется&f, ожидайте!'
+  fifty-seconds:
+    - '&#00BDFF&lICEWORLD &8» &fДо открытия бастиона осталось &#00BDFF50 секунд&f!'
+  start:
+    - ''
+    - '  &#00BDFF&l㒛 &fИвент &#00BDFF&lЛЕДЯНОЙ БАСТИОН &fначался!'
+    - '  &#00BDFF• &fКоординаты: &#00BDFF%x%, %y%, %z%'
+    - '  &#00BDFF• &fУспейте активировать хранилище за &#00BDFF3 минуты&f!'
+    - '  &#00BDFF• &7Магазин проекта: &#00BDFFshop.iceworld.pw'
+    - ''
+  opened:
+    - ''
+    - '  &#00BDFF&l㒛 &fХранилище &#00BDFF&lЛЕДЯНОГО БАСТИОНА &fоткрыто!'
+    - '  &#00BDFF• &fЗабирайте лут, бастион исчезнет через &#00BDFF2 минуты&f!'
+    - ''
+  stop:
+    - ''
+    - '  &#00BDFF&l㒛 &fИвент &#00BDFF&lЛЕДЯНОЙ БАСТИОН &fзавершён!'
+    - '  &#00BDFF• &7Магазин проекта: &#00BDFFshop.iceworld.pw'
+    - ''
+  finish:
+    - ''
+    - '  &#00BDFF&l㒛 &fИвент &#00BDFF&lЛЕДЯНОЙ БАСТИОН &fзавершён!'
+    - '  &#00BDFF• &fСпасибо всем за участие!'
+    - ''
+  auto-stop:
+    - ''
+    - '  &#00BDFF&l㒛 &fИвент &#00BDFF&lЛЕДЯНОЙ БАСТИОН &fотменён!'
+    - '  &#00BDFF• &fНикто не успел активировать хранилище.'
+    - ''

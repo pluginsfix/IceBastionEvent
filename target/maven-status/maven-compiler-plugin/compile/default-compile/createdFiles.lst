@@ -1,0 +1,9 @@
+pluginsfix/icebastionevent/IceBastionEvent.class
+pluginsfix/icebastionevent/listener/BastionProtectionListener.class
+pluginsfix/icebastionevent/bossbar/BossBarManager.class
+pluginsfix/icebastionevent/command/IceBastionCommand.class
+pluginsfix/icebastionevent/loot/LootGUI.class
+pluginsfix/icebastionevent/util/ColorUtil.class
+pluginsfix/icebastionevent/hologram/HologramManager.class
+pluginsfix/icebastionevent/schem/SchematicManager.class
+pluginsfix/icebastionevent/event/BastionManager.class

@@ -1,0 +1,23 @@
+name: IceBastionEvent
+version: 1.0.0
+main: pluginsfix.icebastionevent.IceBastionEvent
+api-version: '1.21'
+depend:
+  - WorldEdit
+  - WorldGuard
+softdepend:
+  - DecentHolograms
+
+commands:
+  icebastion:
+    description: Управление ивентом Ледяной Бастион
+    usage: /icebastion <start|stop|lootgui|reload>
+    aliases:
+      - sbe
+      - bastionevent
+      - icebastionevent
+    permission: icebastion.admin
+
+permissions:
+  icebastion.admin:
+    default: op
