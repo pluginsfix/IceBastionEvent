@@ -8,3 +8,4 @@ pluginsfix/icebastionevent/hologram/HologramManager.class
 pluginsfix/icebastionevent/schem/SchematicManager.class
 pluginsfix/icebastionevent/event/EventCoordinator.class
 pluginsfix/icebastionevent/event/BastionManager.class
+pluginsfix/icebastionevent/loot/DefaultLoot.class

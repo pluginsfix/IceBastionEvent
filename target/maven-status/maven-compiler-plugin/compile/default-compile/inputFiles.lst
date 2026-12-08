@@ -5,6 +5,7 @@
 /home/antigravity/IceBastionEvent/src/main/java/pluginsfix/icebastionevent/event/EventCoordinator.java
 /home/antigravity/IceBastionEvent/src/main/java/pluginsfix/icebastionevent/hologram/HologramManager.java
 /home/antigravity/IceBastionEvent/src/main/java/pluginsfix/icebastionevent/listener/BastionProtectionListener.java
+/home/antigravity/IceBastionEvent/src/main/java/pluginsfix/icebastionevent/loot/DefaultLoot.java
 /home/antigravity/IceBastionEvent/src/main/java/pluginsfix/icebastionevent/loot/LootGUI.java
 /home/antigravity/IceBastionEvent/src/main/java/pluginsfix/icebastionevent/schem/SchematicManager.java
 /home/antigravity/IceBastionEvent/src/main/java/pluginsfix/icebastionevent/util/ColorUtil.java

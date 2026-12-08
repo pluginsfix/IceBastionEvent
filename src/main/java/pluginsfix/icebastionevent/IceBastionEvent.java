@@ -67,13 +67,16 @@ public final class IceBastionEvent extends JavaPlugin {
             lootConfig = YamlConfiguration.loadConfiguration(lootFile);
         }
         List<?> list = lootConfig.getList("loot");
-        if (list == null) {
-            return;
-        }
-        for (Object obj : list) {
-            if (obj instanceof ItemStack item) {
-                loot.add(item);
+        if (list != null) {
+            for (Object obj : list) {
+                if (obj instanceof ItemStack item) {
+                    loot.add(item);
+                }
             }
+        }
+        if (loot.isEmpty()) {
+            loot.addAll(pluginsfix.icebastionevent.loot.DefaultLoot.createDefaultItems());
+            saveLoot();
         }
     }
 
